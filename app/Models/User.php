@@ -3,9 +3,12 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\UserRole;
+use App\Models\Department;
+use App\Models\Subscription;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
@@ -17,7 +20,10 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
+        'fname',
+        'lname',
+        'phone',
+        'department',
         'email',
         'password',
     ];
@@ -44,4 +50,20 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function subscriptions() {
+
+        return $this->hasMany(Subscription::class);
+    }
+
+    public function departments()
+    {
+        return $this->belongsTo(Department::class, 'department');
+    }
+
+    public function user_roles() {
+        return $this->belongsTo(UserRole::class, 'role_id');
+    }
+
+    
 }
